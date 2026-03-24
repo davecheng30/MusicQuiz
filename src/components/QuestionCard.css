@@ -1,0 +1,125 @@
+.question-card {
+  padding: 32px 32px 24px;
+}
+
+.question-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.options-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: white;
+  cursor: pointer;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.98rem;
+  color: var(--text-dark);
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--navy);
+  background: rgba(26, 31, 60, 0.04);
+  transform: translateX(2px);
+}
+
+.option-indicator {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+/* Selected (before reveal) */
+.option-selected {
+  border-color: var(--navy);
+  background: rgba(26, 31, 60, 0.06);
+}
+.option-selected .option-indicator {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+/* Correct */
+.option-correct {
+  border-color: var(--correct);
+  background: var(--correct-bg);
+  color: var(--correct);
+}
+.option-correct .option-indicator {
+  background: var(--correct);
+  border-color: var(--correct);
+  color: white;
+  font-size: 0.85rem;
+}
+
+/* Incorrect */
+.option-incorrect {
+  border-color: var(--incorrect);
+  background: var(--incorrect-bg);
+  color: var(--incorrect);
+}
+.option-incorrect .option-indicator {
+  background: var(--incorrect);
+  border-color: var(--incorrect);
+  color: white;
+  font-size: 0.85rem;
+}
+
+/* Dimmed (other options after reveal) */
+.option-dimmed {
+  opacity: 0.45;
+}
+
+/* Explanation */
+.explanation {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.explanation-correct {
+  background: var(--correct-bg);
+  color: #1a5c33;
+  border-left: 4px solid var(--correct);
+}
+
+.explanation-incorrect {
+  background: var(--incorrect-bg);
+  color: #7b1a13;
+  border-left: 4px solid var(--incorrect);
+}
+
+@media (max-width: 520px) {
+  .question-card {
+    padding: 24px 20px 20px;
+  }
+  .question-text {
+    font-size: 1.05rem;
+  }
+}
